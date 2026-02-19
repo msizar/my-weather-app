@@ -5,6 +5,15 @@ export interface WeatherData {
   label: string;
   date: string;
   isCurrent?: boolean;
+  icon: string;
+  metrics?: {
+    wind: number;
+    humidity: number;
+    uv: number;
+    feelslike: number;
+    pressure: number;
+    visibility: number;
+  }
 }
 
 export interface WeatherState {
