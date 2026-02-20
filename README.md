@@ -1,73 +1,74 @@
-# React + TypeScript + Vite
+# My Weather App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React weather application built with Vite, TypeScript, and Tailwind CSS. Displays current weather data for a given city using the [Weatherstack API](https://weatherstack.com/).
 
-Currently, two official plugins are available:
+## Prerequisites
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- A free Weatherstack API key
 
-## React Compiler
+## Getting Your API Key
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Go to [https://weatherstack.com/signup](https://weatherstack.com/signup)
+2. Create a free account
+3. After signing in, your API access key will be displayed on the dashboard
+4. Copy the key — you'll need it in the next step
 
-## Expanding the ESLint configuration
+## Setup
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. **Clone the repository**
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+   ```bash
+   git clone https://github.com/msizar/my-weather-app.git
+   cd my-weather-app
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+2. **Install dependencies**
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+   ```bash
+   npm install
+   ```
+
+3. **Create a `.env` file** in the project root
+
+   ```bash
+   touch .env
+   ```
+
+4. **Add your Weatherstack API key** to the `.env` file
+
+   ```
+   VITE_WEATHER_API_KEY=your_api_key_here
+   ```
+
+   Replace `your_api_key_here` with the key you copied from the Weatherstack dashboard.
+
+> **Note:** The `.env` file is excluded from version control via `.gitignore`. Never commit your API key.
+
+## Running the App
+
+```bash
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The app will start at [http://localhost:5173](http://localhost:5173).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Available Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+| Command           | Description                    |
+| ----------------- | ------------------------------ |
+| `npm run dev`     | Start the development server   |
+| `npm run build`   | Type-check and build for production |
+| `npm run preview` | Preview the production build   |
+| `npm run lint`    | Run ESLint                     |
+| `npm test`        | Run tests with Vitest          |
+
+## Tech Stack
+
+- **React 19** — UI library
+- **Vite** — Build tool and dev server
+- **TypeScript** — Type safety
+- **Tailwind CSS v4** — Utility-first styling
+- **Vitest** — Unit testing
+- **Framer Motion** — Animations
+- **Weatherstack API** — Weather data provider
